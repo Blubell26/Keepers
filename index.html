@@ -468,10 +468,16 @@
       <p class="form-sub">Opening soon. Leave your email and you will hear when it does.</p>
 
 
-  <form method="post" action="https://systeme.io/embedded/39530282/subscription" class="newsletter-form">
+ <form method="post" action="https://systeme.io/embedded/39530282/subscription" class="newsletter-form" id="notify-form">
     <input type="email" name="email" placeholder="your@email.com" required>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;">
     <button type="submit">Notify me</button>
-  </form>
+</form>
+<script>
+document.getElementById('notify-form').addEventListener('submit', function (e) {
+    if (this.website.value) { e.preventDefault(); }
+});
+</script>
 
   <p class="form-note">No spam. Just the one email when it opens.</p>
 </div>
